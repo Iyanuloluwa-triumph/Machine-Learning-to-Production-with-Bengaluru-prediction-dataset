@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Predict Bengaluru House Price</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='app.css') }}">
+  <link rel="icon" type="image/png" href="{{ url_for('static', filename='favicon.png') }}">
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <div class="img"></div>
+
+  <form class="form" onsubmit="return false;">
+    <h2>Enter Area (sqft)</h2>
+    <input type="email" id="uisqft" class="floatlabel" name="Squareft" value="1000">
+
+    <h2>Bedrooms</h2>
+    <div class="switch-field">
+      <input type="radio" id="Radiobhk-1" name="bhk" value="1">
+      <label for="Radiobhk-1">1</label>
+      <input type="radio" id="Radiobhk-2" name="bhk" value="2" checked>
+      <label for="Radiobhk-2">2</label>
+      <input type="radio" id="Radiobhk-3" name="bhk" value="3">
+      <label for="Radiobhk-3">3</label>
+      <input type="radio" id="Radiobhk-4" name="bhk" value="4">
+      <label for="Radiobhk-4">4</label>
+      <input type="radio" id="Radiobhk-5" name="bhk" value="5">
+      <label for="Radiobhk-5">5</label>
+    </div>
+
+    <h2>Bath</h2>
+    <div class="switch-field">
+      <input type="radio" id="Radiobath-1" name="uiBath" value="1">
+      <label for="Radiobath-1">1</label>
+      <input type="radio" id="Radiobath-2" name="uiBath" value="2" checked>
+      <label for="Radiobath-2">2</label>
+      <input type="radio" id="Radiobath-3" name="uiBath" value="3">
+      <label for="Radiobath-3">3</label>
+      <input type="radio" id="Radiobath-4" name="uiBath" value="4">
+      <label for="Radiobath-4">4</label>
+      <input type="radio" id="Radiobath-5" name="uiBath" value="5">
+      <label for="Radiobath-5">5</label>
+    </div>
+
+    <div class="locations">
+      <h2>Location</h2>
+      <select class="location" id="uiLocations">
+        <option value="" disabled selected>Select a location</option>
+        <option>Rajaji Nagar</option>
+        <option>Electronic City</option>
+      </select>
+    </div>
+
+    <div>
+      <button class="submit" onclick="onClickedEstimatePrice()" type="button">
+        Estimate Price
+      </button>
+      <div id="uiEstimatePrice" class="result">
+        <h2></h2>
+      </div>
+    </div>
+  </form>
+</body>
+</html>

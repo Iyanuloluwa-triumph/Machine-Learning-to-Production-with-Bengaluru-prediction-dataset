@@ -1,0 +1,221 @@
+/*
+  World‑class, minimal CSS for the Bengaluru Price Predictor
+  — Blue/Purple animated gradient background
+  — Fully centered layout
+  — Glassy card styling
+  — Shape‑morphing buttons on hover
+  — Beautiful radio-pill toggles
+  — Mobile-first, accessible
+*/
+
+/* Fonts */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap");
+
+:root {
+  --bg-1: #5b21b6;       /* purple-700 */
+  --bg-2: #2563eb;       /* blue-600 */
+  --bg-3: #9333ea;       /* purple-600 */
+  --glass: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --text: #000000;       /* slate-50 */
+  --muted: #cbd5e1;      /* slate-300 */
+  --accent: #a78bfa;     /* violet-300 */
+  --accent-strong: #60a5fa; /* blue-400 */
+  --shadow: 0 10px 30px rgba(0,0,0,.35);
+}
+
+/* Reset-ish */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--text);
+  background: linear-gradient(120deg, var(--bg-1), var(--bg-2), var(--bg-3));
+  background-size: 200% 200%;
+  animation: gradientShift 18s ease infinite;
+  min-height: 100svh;
+
+  /* Center EVERYTHING */
+  display: grid;
+  place-items: center;
+  padding: 4vmin;
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Ambient blob for extra depth using the existing .img div */
+.img {
+  position: fixed;
+  inset: auto -10vmax 10vmax auto; /* bottom-right */
+  width: 60vmax;
+  height: 60vmax;
+  background: radial-gradient( circle at 30% 30%, rgba(167,139,250,.45), rgba(96,165,250,.15), transparent 60%);
+  filter: blur(60px) saturate(120%);
+  z-index: 0;
+  pointer-events: none;
+  animation: floaty 28s ease-in-out infinite alternate;
+}
+@keyframes floaty {
+  from { transform: translate3d(0,0,0) rotate(0.001deg); }
+  to   { transform: translate3d(-5vmax,-4vmax,0) rotate(0.001deg); }
+}
+
+/* Card-like form styling (works even if you have multiple .form blocks) */
+.form, .locations, #uiLocations, .result, .submit {
+  width: min(760px, 94vw);
+  position: relative;
+  z-index: 1;
+}
+
+.form {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(12px) saturate(120%);
+  -webkit-backdrop-filter: blur(12px) saturate(120%);
+  border-radius: 24px;
+  padding: clamp(18px, 3.2vmin, 32px);
+  box-shadow: var(--shadow);
+  margin: 16px auto;
+}
+
+h2 {
+  margin: 18px 0 10px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+/* Inputs */
+input[type="number"], select.location, #uiLocations, .result {
+  width: 100%;
+  appearance: none;
+  -webkit-appearance: none;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: var(--text);
+  border-radius: 16px;
+  padding: 14px 16px;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+
+input[type="number"]:focus,
+select:focus {
+  border-color: var(--accent-strong);
+  box-shadow: 0 0 0 6px rgba(96,165,250,.22);
+}
+
+::placeholder { color: rgba(248,250,252,.65); }
+
+/* Switch field: pretty radio-pill group */
+.switch-field {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(56px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.switch-field input[type="radio"] {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.switch-field label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 44px;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.22);
+  background: linear-gradient(to bottom right, rgba(255,255,255,0.12), rgba(255,255,255,0.06));
+  color: var(--text);
+  font-weight: 600;
+  letter-spacing: .3px;
+  user-select: none;
+  cursor: pointer;
+  transition: transform .15s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease;
+}
+
+.switch-field label:hover { transform: translateY(-2px); }
+
+.switch-field input[type="radio"]:checked + label {
+  border-color: rgba(96,165,250,.75);
+  box-shadow: inset 0 0 0 2px rgba(96,165,250,.85), 0 8px 20px rgba(96,165,250,.25);
+  background: linear-gradient(135deg, rgba(96,165,250,.28), rgba(167,139,250,.24));
+}
+
+/* Locations block */
+.locations { margin: 16px auto; }
+#uiLocations {
+  display: block;
+  margin-top: 8px;
+}
+
+/* Primary button — shape‑morphing */
+button.submit, .submit.button, .submit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: min(760px, 94vw);
+  min-height: 56px;
+  padding: 14px 22px;
+  font-weight: 800;
+  font-size: clamp(1rem, 2.2vmin, 1.125rem);
+  line-height: 1;
+  color: #0b1020;
+  background: linear-gradient(135deg, #a78bfa, #60a5fa);
+  border: none;
+  border-radius: 16px; /* starting shape */
+  box-shadow: 0 10px 30px rgba(96,165,250,.35), 0 6px 16px rgba(167,139,250,.25);
+  cursor: pointer;
+  transition: border-radius .25s ease, transform .18s ease, box-shadow .18s ease, letter-spacing .18s ease;
+  margin: 18px auto 8px;
+}
+
+button.submit:hover {
+  border-radius: 999px;             /* shape morph */
+  transform: translateY(-2px) scale(1.02);
+  letter-spacing: .3px;
+  box-shadow: 0 14px 34px rgba(96,165,250,.45), 0 10px 22px rgba(167,139,250,.32);
+}
+
+button.submit:active {
+  transform: translateY(0) scale(.99);
+}
+
+button.submit:focus-visible {
+  outline: 3px solid rgba(96,165,250,.9);
+  outline-offset: 3px;
+}
+
+/* Result panel */
+.result {
+  margin-top: 10px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.16);
+  border-radius: 16px;
+  padding: 12px 16px;
+  min-height: 56px;
+}
+.result h2 { margin: 0; font-weight: 800; color: var(--accent); }
+
+/* Helpful small tweaks */
+label[for], h2 + .switch-field { margin-top: 6px; }
+
+/* Respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+/* Small screens */
+@media (max-width: 520px) {
+  .form { border-radius: 20px; padding: 16px; }
+  button.submit { min-height: 52px; }
+}
